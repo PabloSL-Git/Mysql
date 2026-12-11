@@ -42,14 +42,29 @@ alter table obrasmasbuscadas
     
 -- cambiar de la b a la a de la implementacion en el tipo de jerarquia
 
+create table empleados (
+    codemp int,
+    tipo char(1),
+    nomemp varchar(100),
+    ape1emp varchar(100),
+    ape2emp varchar(100),
+    primary key (codemp, tipo)
+);
 
+alter table restaurador
+    add column tipo char(1) not null default 'R',
+    drop column nomres,
+    drop column ape1res,
+    drop column ape2res,
+    add constraint fk_restaurador_empleados
+        foreign key (codres, tipo)
+        references empleados(codemp, tipo);
 
-
-
-
-
-
-
-
-
-
+alter table empsegur
+    add column tipo char(1) not null default 'S',
+    drop column nomsegur,
+    drop column ape1segur,
+    drop column ape2segur,
+    add constraint fk_empsegur_empleados
+        foreign key (codsegur, tipo)
+        references empleados(codemp, tipo);
