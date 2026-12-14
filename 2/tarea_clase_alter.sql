@@ -51,6 +51,8 @@ create table empleados (
     primary key (codemp, tipo)
 );
 
+-- aqui inserts de las tablas a empleados
+
 alter table restaurador
     add column tipo char(1) not null default 'R',
     drop column nomres,
